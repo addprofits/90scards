@@ -599,7 +599,7 @@ a[data-nav="history"]{white-space:nowrap}
 .tiers .tr{display:grid;grid-template-columns:150px 1fr 90px;gap:20px;align-items:center;padding:18px 0;border-bottom:1px solid var(--line)}
 .tiers .tr span{font-size:12px;color:var(--ink2)}
 .tiers .tr .bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden}
-.tiers .tr .bar i{display:block;height:100%;background:var(--ink);transform-origin:left;transform:scaleX(0);transition:transform 1.4s var(--ease)}
+.tiers .tr .bar i{display:block;position:static;width:100%;animation:none;height:100%;background:var(--ink);transform-origin:left;transform:scaleX(0);transition:transform 1.4s var(--ease)}
 .tiers.in .tr .bar i{transform:scaleX(var(--w))}
 .tiers .tr b{font-family:"JetBrains Mono",monospace;font-weight:400;font-size:13px;text-align:right}
 .legacy{margin:160px calc(50% - 50vw) 0;padding:140px max(40px,calc(50vw - 660px)) 150px;background:radial-gradient(1200px 600px at 70% 20%,rgba(60,140,255,.16),transparent 60%),linear-gradient(180deg,#07101c,#09090a);border-top:1px solid rgba(95,180,255,.18);border-bottom:1px solid rgba(95,180,255,.12)}
@@ -762,6 +762,13 @@ a[data-nav="history"]{white-space:nowrap}
 .sptr{margin-top:70px;--a:#ff6b6b}.sptr .tr{grid-template-columns:110px 1fr 280px}.sptr .tr .bar i{background:linear-gradient(90deg,#ff3b55,#ff9aa8)}.sptr .tr b{font-size:12px}
 .spg.fsl{flex-wrap:wrap;overflow:visible}
 .spg .fsc{--h:clamp(170px,17vw,250px)}
+/* e-x run */
+.exx .fshero h1 i{-webkit-text-stroke-color:#7fd3ff}
+.sprub.exb{background:radial-gradient(1100px 560px at 75% 15%,rgba(90,180,255,.2),transparent 60%),linear-gradient(180deg,#06111d,#09090a);border-top-color:rgba(127,211,255,.22);border-bottom-color:rgba(127,211,255,.12)}
+.exb .hxch .n,.exb .hxch h2 b{color:#7fd3ff}
+.exb .sprl{--a:#7fd3ff}
+.exb .sptr{--a:#7fd3ff}.exb .sptr .tr .bar i{background:linear-gradient(90deg,#3aa0ff,#bfe6ff)}
+.exlog{color:var(--ink3);font-size:11px;margin:18px 0 0}
 @media(max-width:900px){.sprl{grid-template-columns:1fr 1fr;justify-items:center}.sprl .fsc{--h:56vw;transform:none!important}.sptr .tr{grid-template-columns:70px 1fr;gap:10px}.sptr .tr b{grid-column:1/-1;text-align:left;margin-top:-6px}.spg .fsc{--h:42vw}.spg.fsl{gap:26px 18px}}
 /* ---------- home v2 ---------- */
 .g2hero{display:grid;grid-template-columns:1fr auto;align-items:end;gap:40px;padding:90px 0 10px}
@@ -3893,12 +3900,13 @@ function bindHomeOld(){
 /* ---------- set history ---------- */
 const HX_SETS=[
  {id:"flair-showcase",yr:"Fleer · 1996–2000",t:"Flair Showcase · The complete run",bx:"flair-showcase"},
- {id:"skybox-premium",yr:"SkyBox · 1996–2000",t:"SkyBox Premium · The complete run",bx:"skybox-premium"}];
+ {id:"skybox-premium",yr:"SkyBox · 1996–2000",t:"SkyBox Premium · The complete run",bx:"skybox-premium"},
+ {id:"e-x",yr:"SkyBox · 1996–2000",t:"E-X · The complete run",boxes:["bk96-ex2000","bk97-ex2001","bk98-ex-century","bk99-e-x"]}];
 function viewHistory(){
   return `<div class="view"><div class="wrap"><section class="hxpick">
     <div class="eyebrow">Set history</div><h2>The story of <b>a set</b></h2>
     <p>Visual guides to the products that defined the decade: how each set was built, what was in the packs, and what made the chase cards rare. Scroll through a set the way you'd flip through a box.</p>
-    <div class="hxgrid">${HX_SETS.map((s,i)=>`<a class="hxset wide rv" style="transition-delay:${i*90}ms" href="#history-${s.id}"><div class="bxs">${["96","97","98","99"].map(y=>`<img src="img/boxes/bk${y}-${s.bx}.webp" alt="" loading="lazy">`).join("")}</div>
+    <div class="hxgrid">${HX_SETS.map((s,i)=>`<a class="hxset wide rv" style="transition-delay:${i*90}ms" href="#history-${s.id}"><div class="bxs">${(s.boxes||["96","97","98","99"].map(y=>`bk${y}-${s.bx}`)).map(b=>`<img src="img/boxes/${b}.webp" alt="" loading="lazy">`).join("")}</div>
       <div class="yr">${s.yr}</div><h3>${s.t}</h3><div class="st">Read the story →</div></a>`).join("")}</div>
   </section></div>${footer()}</div>`;
 }
@@ -3910,7 +3918,7 @@ function bindHist(){
 
 /* ---------- flair showcase: the full run ---------- */
 const fsk=(k,s)=>cardSrc(`${k}-${s}`);
-const fsLS=new Set(["fs97-mj-r0-base","fs97-kb-r0-base","fs97-mj-r0-lc","fs97-kb-r0-lc","fs97-kb-r0-mp","fs98-kb-r1-base","fs98-kb-r1-lc","sp96-mj-ltl-reg","sp98-mj-ms-reg"]);
+const fsLS=new Set(["fs97-mj-r0-base","fs97-kb-r0-base","fs97-mj-r0-lc","fs97-kb-r0-lc","fs97-kb-r0-mp","fs98-kb-r1-base","fs98-kb-r1-lc","sp96-mj-ltl-reg","sp98-mj-ms-reg","ex97-kb-gd","ex97-mj-gd"]);
 function fsc(k,cap,sub,em,s){return `<figure class="fsc${fsLS.has(k)?" ls":""}"${s?` style="--s:${s}"`:""}><div class="in"><img src="${fsk(k,"f")}" alt="${esc(cap+" "+(sub||""))}" loading="lazy"><img class="bk" src="${fsk(k,"b")}" alt="" loading="lazy"></div><figcaption><b>${cap}</b>${sub?`<span>${sub}</span>`:""}${em?`<em>${em}</em>`:""}</figcaption></figure>`}
 function fsLadder(id,sets){const ps=Object.keys(sets);return `<div class="fsblk rv"><div class="top"><div><div class="k">The rows · common to rare</div><h3>${id}</h3><p class="hint">Click any card to turn it over.</p></div>${ps.length>1?`<div class="fstg">${ps.map((p,i)=>`<button class="${i?"":"on"}" data-fsp="${p}">${p==="mj"?"Jordan":"Bryant"}</button>`).join("")}</div>`:""}</div>
   ${ps.map((p,i)=>`<div class="fsl${i?"":" on"}" data-fsl="${p}">${sets[p].map((c,j,a)=>fsc(c[0],c[1],c[2],c[3],(.82+.18*j/Math.max(1,a.length-1)).toFixed(2))).join("")}</div>`).join("")}</div>`}
@@ -4145,7 +4153,7 @@ function viewHistSP(){
   <section class="fstbl rv"><div class="n">06 · Side by side</div><h2>The run <b>at a glance</b></h2>
     <div class="fstw"><table><thead><tr><th>Season</th><th>Checklist</th><th>Series</th><th>Red parallel</th><th>Autographs</th><th>Toughest insert</th><th>Key rookies</th></tr></thead><tbody>
       <tr style="--a:#ff6b6b"><td><i></i>1996-97</td><td>281 cards</td><td>2</td><td>Rubies · ~1 per box</td><td>Autographics debut (1:72)</td><td>Golden Touch, Triple Threats SP (1:240)</td><td>Bryant, Iverson, Allen</td></tr>
-      <tr style="--a:#e7c77a"><td><i></i>1997-98</td><td>250 cards</td><td>2</td><td>Star Rubies /50</td><td>Century Marks /100</td><td>Golden Touch, Silky Smooth (1:360)</td><td>Duncan</td></tr>
+      <tr style="--a:#e7c77a"><td><i></i>1997-98</td><td>250 cards</td><td>2</td><td>Star Rubies /50</td><td>Century Marks /100</td><td>Golden Touch, Silky Smooth (1:360)</td><td>1997 rookie class</td></tr>
       <tr style="--a:#ff6fae"><td><i></i>1998-99</td><td>265 cards</td><td>2</td><td>Star Rubies /50, rookies /25</td><td>Blue ink /50</td><td>Intimidation Nation, Slam Funk (1:360)</td><td>Nowitzki, Pierce, Carter</td></tr>
       <tr style="--a:#c9a2ff"><td><i></i>1999-00</td><td>Single series</td><td>1</td><td>Star Rubies /45</td><td>Autographics</td><td>More Good Stuff (/99)</td><td>Odom</td></tr>
     </tbody></table></div>
@@ -4186,6 +4194,145 @@ function bindHistSP(){
   const rail=[...document.querySelectorAll("#sprail button")];
   const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const id=e.target.id.slice(4);rail.forEach(b=>{const on=b.dataset.spgo===id;b.classList.toggle("on",on);if(on&&b.parentNode.scrollWidth>b.parentNode.clientWidth)b.parentNode.scrollTo({left:b.offsetLeft-20,behavior:"smooth"})})}}),{rootMargin:"-40% 0px -55% 0px"});
   document.querySelectorAll(".spch").forEach(s=>so.observe(s));
+  const bar=$("#hxbar");document.body.appendChild(bar);const sc=()=>{const h=document.documentElement.scrollHeight-innerHeight;bar.style.transform=`scaleX(${h>0?scrollY/h:0})`};addEventListener("scroll",sc,{passive:true});sc();
+  const hh=()=>document.documentElement.style.setProperty("--hh",document.querySelector("header").getBoundingClientRect().height+"px");hh();addEventListener("resize",hh);
+  const clean=()=>{removeEventListener("scroll",sc);removeEventListener("resize",hh);bar.remove();so.disconnect();removeEventListener("hashchange",clean)};addEventListener("hashchange",clean);
+}
+
+
+/* ---------- e-x: the full run ---------- */
+const EXYRS=[
+ {id:"96",y:"1996-97",a:"#7fd3ff",t:"E-X2000",bx:"bk96-ex2000"},
+ {id:"97",y:"1997-98",a:"#ff7fbf",t:"E-X2001",bx:"bk97-ex2001"},
+ {id:"98",y:"1998-99",a:"#c9d2e0",t:"E-X Century",bx:"bk98-ex-century"},
+ {id:"99",y:"1999-00",a:"#ffb35a",t:"E-X",bx:"bk99-e-x"}];
+function viewHistEX(){
+  const box=id=>`img/boxes/${EXYRS.find(s=>s.id===id).bx}.webp`;
+  const lg=n=>(Math.log(n)/Math.log(499)).toFixed(3);
+  return `<div class="view hx fsx spx exx"><i class="hxbar" id="hxbar"></i><div class="wrap">
+  <a class="back" href="#history" style="display:inline-block;margin-top:28px">← Set history</a>
+  <section class="fshero">
+    <div class="rv"><div class="eyebrow">SkyBox · Basketball · 1996–2000</div>
+    <h1>The <b>E-X</b> run<i>Clear plastic, tiny print runs</i></h1>
+    <p class="lede">Four seasons of SkyBox's most futuristic product: see-through acetate cards, two-card packs, and the Essential Credentials parallels, where a player's card number decided how many copies existed. It's the line behind some of the most valuable cards of the decade.</p></div>
+    <div class="fsboxes rv">${EXYRS.map(s=>`<a href="#exy-${s.id}" data-exgo="${s.id}"><img src="${box(s.id)}" alt="${s.y} ${s.t} box"><span>${s.y}</span><b>${s.t}</b></a>`).join("")}</div>
+    <div class="fsfacts rv"><div><b>2</b><span>Cards per pack in 1996-97</span></div><div><b>/8</b><span>Kobe's 1997-98 Credentials Now</span></div><div><b>$701k</b><span>An Iverson Now /3, PSA 5</span></div><div><b>1:720</b><span>Jambalaya odds</span></div></div>
+  </section>
+
+  <section class="sprub exb rv"><div class="hxch"><div class="n">The thread through every year</div><h2>The <b>Credentials</b> line</h2>
+    <p>Every E-X set had a numbered parallel called Credentials. In 1996-97 it was one run of 499. From 1997-98 it split in two: Now, numbered to the player's card number, and Future, counting down from the end of the checklist. Here's Kobe's Now card, year by year.</p></div>
+    <div class="sprl">${[["ex96-kb-cred-reg","1996-97","Credentials · Rookie #30","/499"],["ex97-kb-ecn","1997-98","Essential Credentials Now #8","/8"],["ec98-kb-ecn-reg","1998-99","Essential Credentials Now #10","/10"],["ex99-kb-ecn-reg","1999-00","Essential Credentials Now #25","/25"]].map(c=>fsc(...c)).join("")}</div>
+    <div class="tiers sptr">${[["1996-97","Credentials /499",1],["1997-98","Now /8 · Future /73",lg(8)],["1998-99","Now /10 · Future /81",lg(10)],["1999-00","Now /25 · Future /36",lg(25)]].map(([a,o,w])=>`<div class="tr"><span>${a}</span><div class="bar"><i style="--w:${w}"></i></div><b>${o}</b></div>`).join("")}</div>
+    <p class="exlog">Bars show Kobe's Now print run on a log scale. The Future run is listed beside it.</p>
+  </section>
+
+  <nav class="fsrail" id="exrail">${EXYRS.map((s,i)=>`<button class="${i?"":"on"}" data-exgo="${s.id}" style="--a:${s.a}"><b>${s.y}</b><span>${s.t}</span></button>`).join("")}</nav>
+
+  <section class="fsch exch" id="exy-96" style="--a:#7fd3ff">
+    <div class="fshd"><div class="rv"><div class="fsyr">96–97</div><div class="n">Chapter 01 · 1996-97 E-X2000</div><h2>A window <b>in the sky</b></h2>
+      <p>E-X2000 put each player on acetate with a clear window of blue sky behind him, framed in foil. It came two cards to a pack, 24 packs to a box, each pair sandwiched between blanks or a checklist.</p>
+      <p>The checklist is 80 players plus two checklists, with rookies of Kobe Bryant (#30), Allen Iverson, Ray Allen and Stephon Marbury. Steve Nash is the one big rookie missing.</p>
+      <p>The only parallel was Credentials: a silver etched frame and a serial number on the back, 499 copies of each player. In two-card packs, they were hard to find.</p>
+      <div class="fsst"><div><b>82</b><span>Cards</span></div><div><b>24 × 2</b><span>Packs × cards</span></div><div><b>/499</b><span>Credentials</span></div></div></div>
+      <div class="bx rv"><img src="${box("96")}" alt="1996-97 E-X2000 box" loading="lazy"></div></div>
+    ${spBlock("Base & Credentials","Copper frame, then silver",{kb:[["ex96-kb-base-reg","Base","Bryant #30 · Rookie","Acetate"],["ex96-kb-cred-reg","Credentials","Bryant #30 · Rookie · 045/499","/499"]],mj:[["ex96-mj-base-reg","Base","Jordan #9","Acetate"],["ex96-mj-cred-reg","Credentials","Jordan #9 · 496/499","/499"]]},"Click any card to turn it over.")}
+    ${spBlock("Inserts","Buzz saws and nets",{mj:[["ex96-mj-cut-reg","A Cut Above","Jordan #5 of 10 · die-cut buzz saw","1:288"],["ex96-mj-net-reg","Net Assets","Jordan #8 of 20 · die-cut net","1:20"]],kb:[["ex96-kb-sd-reg","Star Date 2000","Bryant #3 of 15 · rookie class","1:9"]]})}
+    <div class="fsnote rv"><div><h4>Kobe's Credentials rookie</h4><p>The Kobe Credentials /499 is one of his most important rookie parallels. A BGS 9 sold for $24,000 at Fanatics Collect in August 2025.</p></div>
+      <div><h4>Built to chip</h4><p>Acetate edges and foil frames make E-X2000 famously condition sensitive, and high grades are rare across the whole set.</p></div>
+      <div><h4>Autographics, too</h4><p>SkyBox's on-card autograph program, Autographics, fell about 1 in 72 packs, shared with its other products that year.</p></div></div>
+  </section>
+
+  <section class="fsch exch" id="exy-97" style="--a:#ff7fbf">
+    <div class="fshd"><div class="rv"><div class="fsyr">97–98</div><div class="n">Chapter 02 · 1997-98 E-X2001</div><h2>Numbered by the <b>checklist</b></h2>
+      <p>For year two SkyBox split Credentials into two parallels with a twist. Essential Credentials Now is numbered to the player's card number: Grant Hill is #1, so there is one copy; Kevin Garnett is #2, so two.</p>
+      <p>Essential Credentials Future runs the other way, counting down from 80 with a pink color scheme. Kobe is #8, so his Now card exists 8 times and his Future card 73. Jordan is #9: Now /9, Future /72.</p>
+      <p>Inserts were just as tough. Jambalaya, the prismatic die-cut oval, fell 1 in 720 packs. Gravity Denied came 1 in 24 and Star Date 2001 1 in 12.</p>
+      <div class="fsst"><div><b>/8</b><span>Kobe Now</span></div><div><b>/73</b><span>Kobe Future</span></div><div><b>1:720</b><span>Jambalaya</span></div></div></div>
+      <div class="bx rv"><img src="${box("97")}" alt="1997-98 E-X2001 box" loading="lazy"></div></div>
+    ${spBlock("Base & Essential Credentials","Now and Future",{kb:[["ex97-kb-base","Base","Bryant #8","Acetate"],["ex97-kb-ecn","Essential Credentials Now","Bryant #8 · 06/08","/8"],["ex97-kb-ecf","Essential Credentials Future","Bryant #8 · 72/73","/73"]],mj:[["ex97-mj-base","Base","Jordan #9","Acetate"],["ex97-mj-ecn","Essential Credentials Now","Jordan #9 · 01/09","/9"],["ex97-mj-ecf","Essential Credentials Future","Jordan #9 · 17/72","/72"]]},"Click any card to turn it over.")}
+    ${spBlock("Inserts","Jambalaya and friends",{kb:[["ex97-kb-jb","Jambalaya","Bryant #12 JB · die-cut oval","1:720"],["ex97-kb-gd","Gravity Denied","Bryant #4 GD · horizontal","1:24"],["ex97-kb-sd","Star Date 2001","Bryant #3 SD · die-cut","1:12"]],mj:[["ex97-mj-jb","Jambalaya","Jordan #6 JB · die-cut oval","1:720"],["ex97-mj-gd","Gravity Denied","Jordan #9 GD · horizontal","1:24"]]})}
+    <div class="fsnote rv"><div><h4>The $701,500 Iverson</h4><p>Iverson is #3, so his Now card exists three times. A PSA 5 copy sold for $701,500 at Heritage in January 2025.</p></div>
+      <div><h4>Jordan's Future /72</h4><p>A BGS 9 Jordan Future sold for $222,040 at Goldin in March 2026. His Now /9 hasn't sold publicly since 2016.</p></div>
+      <div><h4>Kobe's eight</h4><p>Kobe's Now /8 is one of his rarest cards and almost never trades. His Future /73 sold for $66,000 in BGS 8.5 in August 2025.</p></div></div>
+  </section>
+
+  <section class="fsch exch" id="exy-98" style="--a:#c9d2e0">
+    <div class="fshd"><div class="rv"><div class="fsyr">98–99</div><div class="n">Chapter 03 · 1998-99 E-X Century</div><h2>Silver <b>and gold</b></h2>
+      <p>E-X Century grew to 90 cards: 60 veterans and 30 prospects, the prospects seeded about 1 in 2 packs. The base design is holofoil printed on clear plastic, three cards to a pack and 18 packs to a box.</p>
+      <p>Essential Credentials came back on solid plastic: silver sparkle foil for Now, gold for Future. Kobe moved to #10, making his Now card /10 and his Future /81.</p>
+      <p>The rookie class runs deep, from Vince Carter (#89) and Larry Hughes (#90) to Dirk Nowitzki. New inserts included Dunk'N Go-Nuts, Generation E-X and Authen-Kicks, numbered cards with a piece of a player's shoe.</p>
+      <div class="fsst"><div><b>90</b><span>Cards</span></div><div><b>/10</b><span>Kobe Now</span></div><div><b>/81</b><span>Kobe Future</span></div></div></div>
+      <div class="bx rv"><img src="${box("98")}" alt="1998-99 E-X Century box" loading="lazy"></div></div>
+    ${spBlock("Base & Essential Credentials","Clear, silver and gold",{kb:[["ec98-kb-base-reg","Base","Bryant #10","Clear plastic"],["ec98-kb-ecn-reg","Essential Credentials Now","Bryant #10 · 03/10","/10"],["ec98-kb-ecf-reg","Essential Credentials Future","Bryant #10 · 56/81","/81"]]},"Click any card to turn it over.")}
+    ${spBlock("Inserts","Die-cuts and donuts",{kb:[["ec98-kb-dg-reg","Dunk'N Go-Nuts","Bryant #6 of 20","Hobby"],["ec98-kb-gx-reg","Generation E-X","Bryant #12 of 15 · die-cut window","Insert"]],mj:[["ec98-mj-dg-reg","Dunk'N Go-Nuts","Jordan #15 of 20","Hobby"]]})}
+    <div class="fsnote rv"><div><h4>Kobe's Future /81</h4><p>A BGS 9 sold for $15,900 at Fanatics Collect in August 2025.</p></div>
+      <div><h4>Shoe cards</h4><p>Authen-Kicks is a 13-card set with pieces of shoes, every card serial numbered.</p></div>
+      <div><h4>Low numbers, short runs</h4><p>Because Now is numbered to the card number, the first few cards on the checklist are the rarest. Kobe at #10 is one of the scarcest Nows in the set.</p></div></div>
+  </section>
+
+  <section class="fsch exch" id="exy-99" style="--a:#ffb35a">
+    <div class="fshd"><div class="rv"><div class="fsyr">99–00</div><div class="n">Chapter 04 · 1999-00 E-X</div><h2>The name gets <b>short</b></h2>
+      <p>The last E-X of the decade dropped the year from the name. The base card is a die-cut swirl on foil board, and the set has 90 cards again, with the rookies at the end of the checklist.</p>
+      <p>Essential Credentials came back with a red swirl for Now and blue for Future. Kobe is #25, so his Now card is /25 and his Future /36.</p>
+      <p>The inserts were E-Xceptional, a rounded die-cut in red, green /500 and blue /250; E-Xciting, a jersey-shaped die-cut; and Generation E-X.</p>
+      <div class="fsst"><div><b>90</b><span>Cards</span></div><div><b>/25</b><span>Kobe Now</span></div><div><b>/36</b><span>Kobe Future</span></div></div></div>
+      <div class="bx rv"><img src="${box("99")}" alt="1999-00 E-X box" loading="lazy"></div></div>
+    ${spBlock("Base & Essential Credentials","Red swirl, blue swirl",{kb:[["ex99-kb-base-reg","Base","Bryant #25","Foil board"],["ex99-kb-ecn-reg","Essential Credentials Now","Bryant #25 · 22/25","/25"],["ex99-kb-ecf-reg","Essential Credentials Future","Bryant #25 · 34/36","/36"]]},"Click any card to turn it over.")}
+    ${spBlock("Inserts","Three colors and a jersey",{kb:[["ex99-kb-xc-reg","E-Xceptional","Bryant #10 of 15 · red","Insert"],["ex99-kb-xc-grn","E-Xceptional Green","Bryant #10 of 15","/500"],["ex99-kb-xc-blu","E-Xceptional Blue","Bryant #10 of 15","/250"],["ex99-kb-xct-reg","E-Xciting","Bryant #8 of 10 · jersey die-cut","Insert"],["ex99-kb-gx-reg","Generation E-X","Bryant #2 of 15","Insert"]]})}
+    <div class="fsnote rv"><div><h4>The affordable Now</h4><p>Kobe's Now /25 is the most attainable of his four Credentials Nows. A raw copy last sold for about $1,286.</p></div>
+      <div><h4>Lakers champions</h4><p>The set covered the 1999-00 season, the first of the Lakers' three straight titles.</p></div>
+      <div><h4>After 2000</h4><p>E-X carried on under Fleer into the 2000s, and Essential Credentials stayed part of it.</p></div></div>
+  </section>
+
+  <section class="fsk24 rv"><div class="n">05 · One player, four years</div><h2>Kobe, <b>base to base</b></h2>
+    <p>Kobe's regular base card from every E-X set, from the 1996 acetate rookie to the 1999-00 swirl. Click any card to see the back.</p>
+    <div class="k4 spk4">${fsc("ex96-kb-base-reg","1996-97","#30 · Rookie","Acetate")}${fsc("ex97-kb-base","1997-98","#8","Acetate")}${fsc("ec98-kb-base-reg","1998-99","#10","Clear plastic")}${fsc("ex99-kb-base-reg","1999-00","#25","Foil board")}</div>
+  </section>
+
+  <section class="fstbl rv"><div class="n">06 · Side by side</div><h2>The run <b>at a glance</b></h2>
+    <div class="fstw"><table><thead><tr><th>Season</th><th>Name</th><th>Checklist</th><th>Pack</th><th>Credentials</th><th>Kobe</th><th>Toughest insert</th><th>Key rookies</th></tr></thead><tbody>
+      <tr style="--a:#7fd3ff"><td><i></i>1996-97</td><td>E-X2000</td><td>82 cards</td><td>2 cards</td><td>Credentials /499</td><td>#30 · /499</td><td>A Cut Above (1:288)</td><td>Bryant, Iverson, Allen, Marbury</td></tr>
+      <tr style="--a:#ff7fbf"><td><i></i>1997-98</td><td>E-X2001</td><td>82 cards</td><td>—</td><td>Now (= card #), Future (counts down)</td><td>#8 · /8 and /73</td><td>Jambalaya (1:720)</td><td>1997 rookie class</td></tr>
+      <tr style="--a:#c9d2e0"><td><i></i>1998-99</td><td>E-X Century</td><td>90 cards</td><td>3 cards</td><td>Now silver, Future gold</td><td>#10 · /10 and /81</td><td>Authen-Kicks (shoe)</td><td>Carter, Nowitzki, Hughes</td></tr>
+      <tr style="--a:#ffb35a"><td><i></i>1999-00</td><td>E-X</td><td>90 cards</td><td>3 cards</td><td>Now red, Future blue</td><td>#25 · /25 and /36</td><td>E-Xceptional Blue (/250)</td><td>Rookies at #61-90</td></tr>
+    </tbody></table></div>
+  </section>
+
+  <section class="fsperf rv"><div class="n">07 · On release, and since</div><h2>How it <b>landed</b></h2>
+    <p>SkyBox never published sales figures, but E-X has aged into one of the decade's blue-chip brands. The Credentials parallels did most of that work.</p>
+    <div class="fspg">
+      <div><b>2</b><h4>Thin packs, thin odds</h4><p>Two cards per pack meant very few cards per box, so even the /499 Credentials were hard to pull. Goldin calls them difficult to find and condition sensitive.</p></div>
+      <div><b>1 to 80</b><h4>A numbering idea that stuck</h4><p>Matching the print run to the card number made every player's parallel a different rarity. Fleer kept the system for years, and collectors still chase the lowest numbers.</p></div>
+      <div><b>$701k</b><h4>Record-level prices</h4><p>The Iverson Now /3 set his all-time card record, a Rodman Now /5 brought $219,600, and an uncut sheet of Nows with Jordan, Kobe and Iverson sold for over $115,900 at Goldin.</p></div>
+      <div><b>$10k+</b><h4>Sealed boxes</h4><p>A sealed 1996-97 E-X2000 hobby box is estimated at roughly $10,000 to $25,000 as of August 2026, with very few trades.</p></div>
+    </div>
+  </section>
+
+  <section class="fsfun rv"><div class="n">08 · Odds and ends</div><h2>Things worth <b>knowing</b></h2>
+    <div class="fsfg">
+      <div><div class="i">01</div><h4>One Grant Hill</h4><p>Grant Hill is #1 in 1997-98 E-X2001, so his Essential Credentials Now is a true one of one.</p></div>
+      <div><div class="i">02</div><h4>The year in the name</h4><p>E-X2000 came out in 1996 and E-X2001 in 1997, both named for the coming millennium. By 1999-00 the product was just E-X.</p></div>
+      <div><div class="i">03</div><h4>Future math</h4><p>In 1997-98, Future is 81 minus the card number: Kobe #8 is /73, Jordan #9 is /72.</p></div>
+      <div><div class="i">04</div><h4>Kobe's Nows</h4><p>/8, then /10, then /25. Kobe's 1997-98 Now is the rarest numbered card of his 1990s E-X run.</p></div>
+      <div><div class="i">05</div><h4>Clear means fragile</h4><p>The see-through stock shows every scratch and chips at the edges, which is why gem-mint copies of any year are rare.</p></div>
+      <div><div class="i">06</div><h4>Same idea in baseball</h4><p>E-X baseball used the same Now and Future system. A 1998 Ken Griffey Jr. Now /10 is called his best baseball card.</p></div>
+    </div>
+  </section>
+
+  <div class="fsend"><p>Checklists and odds from TCDb, Cardboard Connection and Radicards. Sales from Fanatics Collect, Heritage, Goldin and public sales listings. Card images are the site owner's scans.</p>
+    ${EXYRS.map(s=>`<a href="#set-${s.bx}">${s.y} checklist →</a>`).join("")}</div>
+  </div>${footer()}</div>`;
+}
+function bindHistEX(){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
+  document.querySelectorAll(".exx .rv,.exx .tiers").forEach(e=>io.observe(e));
+  const v=document.querySelector(".exx");
+  v.addEventListener("click",e=>{const c=e.target.closest(".fsc");if(c){c.classList.toggle("turn");return}
+    const p=e.target.closest("[data-fsp]");if(p){const b=p.closest(".fsblk");b.querySelectorAll("[data-fsp]").forEach(x=>x.classList.toggle("on",x===p));b.querySelectorAll("[data-fsl]").forEach(x=>x.classList.toggle("on",x.dataset.fsl===p.dataset.fsp));return}
+    const g=e.target.closest("[data-exgo]");if(g){e.preventDefault();const t=$("#exy-"+g.dataset.exgo);if(t)t.scrollIntoView({behavior:"smooth",block:"start"})}});
+  const rail=[...document.querySelectorAll("#exrail button")];
+  const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const id=e.target.id.slice(4);rail.forEach(b=>{const on=b.dataset.exgo===id;b.classList.toggle("on",on);if(on&&b.parentNode.scrollWidth>b.parentNode.clientWidth)b.parentNode.scrollTo({left:b.offsetLeft-20,behavior:"smooth"})})}}),{rootMargin:"-40% 0px -55% 0px"});
+  document.querySelectorAll(".exch").forEach(s=>so.observe(s));
   const bar=$("#hxbar");document.body.appendChild(bar);const sc=()=>{const h=document.documentElement.scrollHeight-innerHeight;bar.style.transform=`scaleX(${h>0?scrollY/h:0})`};addEventListener("scroll",sc,{passive:true});sc();
   const hh=()=>document.documentElement.style.setProperty("--hh",document.querySelector("header").getBoundingClientRect().height+"px");hh();addEventListener("resize",hh);
   const clean=()=>{removeEventListener("scroll",sc);removeEventListener("resize",hh);bar.remove();so.disconnect();removeEventListener("hashchange",clean)};addEventListener("hashchange",clean);
@@ -4324,7 +4471,7 @@ function viewHome(){
       <a class="bn wall w2" href="#jordan23"><div class="vis">${j3.map(x=>`<img src="${j23img(x.n,"f")}" alt="" loading="lazy">`).join("")}</div><span class="arw">→</span><div class="k">Ranked wall</div><h3>The Jordan <b>23</b></h3><p>Twenty-three Jordan inserts, counted down from #23 to #1.</p></a>
       <a class="bn wall w2" href="#mamba24"><div class="vis">${k3.map(x=>`<img src="${k24img(x,"f")}" alt="" loading="lazy">`).join("")}</div><span class="arw">→</span><div class="k">Ranked wall</div><h3>The Mamba <b>24</b></h3><p>Twenty-four Kobe inserts, from the rookie year to the first title.</p></a>
       <a class="bn big w2 h2" href="#players"><div class="vis">${[pt("mj"),pt("kb"),ARCH.filter(c=>c.p==="mj"&&c.type!=="Base").sort((a,b)=>b.rank-a.rank)[1]].filter(Boolean).map(x=>`<img src="${x.f}" alt="" loading="lazy">`).join("")}</div><span class="arw">→</span><div class="k">Players</div><h3>Every card, <b>by player</b></h3><p>Each player's full run in one place, season by season, with his rarest cards up front.</p></a>
-      <a class="bn hist h2" href="#history"><div class="vis"><img class="bxi" src="img/boxes/bk96-flair-showcase.webp" alt="" loading="lazy"></div><span class="arw">→</span><div class="k">Set history</div><h3>The story of <b>a set</b></h3><p>Flair Showcase and SkyBox Premium, 1996 to 2000, year by year.</p></a>
+      <a class="bn hist h2" href="#history"><div class="vis"><img class="bxi" src="img/boxes/bk96-flair-showcase.webp" alt="" loading="lazy"></div><span class="arw">→</span><div class="k">Set history</div><h3>The story of <b>a set</b></h3><p>Flair Showcase, SkyBox Premium and E-X, 1996 to 2000, year by year.</p></a>
       <a class="bn hist h2 mk" href="#mamba24/build"><div class="vis"><img src="${j23img(3,"f")}" alt="" loading="lazy"><img src="${k24img(K24.find(c=>c.t==="Slam Funk")||K24[0],"f")}" alt="" loading="lazy"></div><span class="arw">→</span><div class="k">Build your own</div><h3>Make your <b>wall</b></h3><p>Drag inserts into 23 or 24 slots and save it with your name.</p></a>
     </section>
     <section class="g2yrs">${seasons.map(s=>{const cs=ARCH.filter(c=>c.season===s);const bx=[...new Map(cs.filter(c=>c.box).map(c=>[c.sid,c.box])).values()].slice(0,3);const isNew=newSets.some(n=>n.season===s);
@@ -4404,6 +4551,7 @@ function route(){
   else if(h==="history"){app.innerHTML=viewHistory();bindHist();nav="history"}
   else if(h==="history-bk96-flair-showcase"){location.replace("#history-flair-showcase");return}
   else if(h==="history-skybox-premium"){app.innerHTML=viewHistSP();bindHistSP();nav="history"}
+  else if(h==="history-e-x"){app.innerHTML=viewHistEX();bindHistEX();nav="history"}
   else if(h==="history-flair-showcase"){app.innerHTML=viewHistFS();bindHistFS();nav="history"}
   else if(h==="mamba24"){app.innerHTML=viewK24();bindK24();nav="mamba24"}
   else if(h==="mamba24/build"){app.innerHTML=viewMk24();bindMk24();nav="mamba24"}
