@@ -4343,11 +4343,12 @@ const PL={
  kb:{name:"Kobe Bryant",first:"Kobe",last:"Bryant",num:"8",team:"Los Angeles Lakers",fan:["ex97-kb-ecn","sp99-kb-sr-reg","ex97-kb-jb","mu97-kb-pme-reg","mu98-kb-base-pmg","dm99-kb-sl-wt"],wall:["#mamba24","The Mamba 24"],build:"#mamba24/build",
   blurb:"From a 17-year-old draft pick to an NBA champion in four seasons. Kobe's cards run from his 1996-97 rookie inserts through the first Lakers title in 1999-00."}};
 const plCards=k=>ARCH.filter(c=>c.p===k);
+const plSig=k=>PL[k].fan.map(n=>ARCH.find(c=>c.p===k&&c.f&&c.f.includes("/"+n+"-f."))).filter(Boolean);
 const plTop=k=>[...plCards(k)].filter(c=>c.type!=="Base").sort((a,b)=>b.rank-a.rank||a.k-b.k);
 function viewPlayers(){
   return `<div class="view"><div class="wrap"><section class="plpick">
     <div class="eyebrow">Players</div><h2>Every card, <b>by player</b></h2>
-    <p>Each player's full run on the site in one place: every base card, parallel and insert, season by season, with his rarest cards up front.</p>
+    <p>Each player's full run on the site in one place: every base card, parallel and insert, season by season, with his best-looking cards up front.</p>
     <div class="plgrid">${Object.entries(PL).map(([k,p],i)=>{const cs=plCards(k),t=plTop(k);const sets=new Set(cs.map(c=>c.sid||c.set)).size;
       return `<a class="plc rv" style="transition-delay:${i*120}ms" href="#player-${k}"><div class="fan">${p.fan.map((n,j)=>`<img src="${cardSrc(n+"-f")}" alt="" loading="lazy" style="--o:${j-2.5};z-index:${j<3?j:5-j}">`).join("")}</div>
       <div class="no">#${p.num} · ${esc(p.team)}</div><h3>${p.first} <b>${p.last}</b></h3>
@@ -4356,7 +4357,7 @@ function viewPlayers(){
 }
 const plx={ty:"all"};
 function viewPlayer(k){
-  const p=PL[k],cs=plCards(k),top=plTop(k),seasons=[...new Set(cs.map(c=>c.season))].sort();
+  const p=PL[k],cs=plCards(k),top=plTop(k),sig=plSig(k),seasons=[...new Set(cs.map(c=>c.season))].sort();
   const sets=new Set(cs.map(c=>c.sid||c.set)).size,num=cs.filter(c=>c.ser),low=num.length?Math.min(...num.map(c=>c.ser)):0;
   const per=seasons.map(s=>cs.filter(c=>c.season===s).length),mx=Math.max(...per);
   return `<div class="view"><div class="wrap">
@@ -4366,10 +4367,10 @@ function viewPlayer(k){
       <h1>${p.first} <b>${p.last}</b></h1><p>${esc(p.blurb)}</p>
       <div class="plstats"><div><b>${cs.length}</b><span>Cards</span></div><div><b>${sets}</b><span>Sets</span></div><div><b>${seasons.length}</b><span>Seasons</span></div><div><b>${num.length}</b><span>Numbered</span></div>${low?`<div><b>/${low}</b><span>Lowest run</span></div>`:""}</div>
       <div class="pllinks"><a class="j23cta" href="${p.wall[0]}">${esc(p.wall[1])} <span aria-hidden="true">→</span></a><a class="mkb" href="${p.build}">Build your own</a></div></div>
-    <div class="big">${[top[1],top[2],top[0]].filter(Boolean).map(c=>`<img src="${c.f}" alt="${esc(c.t)}">`).join("")}<div class="num">${p.num}</div></div>
+    <div class="big">${[sig[1],sig[4],sig[3]].filter(Boolean).map(c=>`<img src="${c.f}" alt="${esc(c.t)}">`).join("")}<div class="num">${p.num}</div></div>
   </section>
-  <section class="plsec rv"><div class="eyebrow">The rarest</div><h2>Signature <b>cards</b></h2>
-    <div class="plsig">${top.slice(0,6).map((c,i)=>`<div><span class="rk">No. ${i+1}</span>${acard(c,c.k,"sig")}</div>`).join("")}</div></section>
+  <section class="plsec rv"><div class="eyebrow">The best looking</div><h2>Signature <b>cards</b></h2>
+    <div class="plsig">${sig.map((c,i)=>`<div><span class="rk">No. ${i+1}</span>${acard(c,c.k,"sig")}</div>`).join("")}</div></section>
   <section class="plsec rv"><div class="eyebrow">Season by season</div><h2>The <b>run</b></h2>
     <div class="pltime" id="pltime">${seasons.map((s,i)=>`<button data-go="${s}"><b>${per[i]}</b><i style="height:${Math.max(6,per[i]/mx*100)}%;transition-delay:${i*90}ms"></i><span>'${s.slice(2,4)}–${s.slice(5,7)}</span></button>`).join("")}</div></section>
   <div class="plfl" id="plfl"><div class="grp"><span class="lab" style="font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink3);margin-right:4px">Show</span>${[["all","Everything"],["Base","Base"],["Parallel","Parallels"],["Insert","Inserts"],["num","Numbered"]].map(([v,l])=>`<button class="chip${plx.ty===v?" on":""}" data-pt="${v}">${l}</button>`).join("")}</div><span class="ct" id="plct"></span></div>
@@ -4467,7 +4468,7 @@ function viewHome(){
     <section class="bento">
       <a class="bn wall w2" href="#jordan23"><div class="vis">${j3.map(x=>`<img src="${j23img(x.n,"f")}" alt="" loading="lazy">`).join("")}</div><span class="arw">→</span><div class="k">Ranked wall</div><h3>The Jordan <b>23</b></h3><p>Twenty-three Jordan inserts, counted down from #23 to #1.</p></a>
       <a class="bn wall w2" href="#mamba24"><div class="vis">${k3.map(x=>`<img src="${k24img(x,"f")}" alt="" loading="lazy">`).join("")}</div><span class="arw">→</span><div class="k">Ranked wall</div><h3>The Mamba <b>24</b></h3><p>Twenty-four Kobe inserts, from the rookie year to the first title.</p></a>
-      <a class="bn big w2 h2" href="#players"><div class="vis">${[pt("mj"),pt("kb"),ARCH.filter(c=>c.p==="mj"&&c.type!=="Base").sort((a,b)=>b.rank-a.rank)[1]].filter(Boolean).map(x=>`<img src="${x.f}" alt="" loading="lazy">`).join("")}</div><span class="arw">→</span><div class="k">Players</div><h3>Every card, <b>by player</b></h3><p>Each player's full run in one place, season by season, with his rarest cards up front.</p></a>
+      <a class="bn big w2 h2" href="#players"><div class="vis">${[pt("mj"),pt("kb"),ARCH.filter(c=>c.p==="mj"&&c.type!=="Base").sort((a,b)=>b.rank-a.rank)[1]].filter(Boolean).map(x=>`<img src="${x.f}" alt="" loading="lazy">`).join("")}</div><span class="arw">→</span><div class="k">Players</div><h3>Every card, <b>by player</b></h3><p>Each player's full run in one place, season by season, with his best-looking cards up front.</p></a>
       <a class="bn hist h2" href="#history"><div class="vis"><img class="bxi" src="img/boxes/bk96-flair-showcase.webp" alt="" loading="lazy"></div><span class="arw">→</span><div class="k">Set history</div><h3>The story of <b>a set</b></h3><p>Flair Showcase, SkyBox Premium and E-X, 1996 to 2000, year by year.</p></a>
       <a class="bn hist h2 mk" href="#mamba24/build"><div class="vis"><img src="${j23img(3,"f")}" alt="" loading="lazy"><img src="${k24img(K24.find(c=>c.t==="Slam Funk")||K24[0],"f")}" alt="" loading="lazy"></div><span class="arw">→</span><div class="k">Build your own</div><h3>Make your <b>wall</b></h3><p>Drag inserts into 23 or 24 slots and save it with your name.</p></a>
     </section>
