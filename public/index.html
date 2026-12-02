@@ -465,14 +465,11 @@ a[data-nav="jordan23"],a[data-nav="mamba24"]{white-space:nowrap}
 .plgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(420px,1fr));gap:28px}
 .plc{position:relative;border:1px solid var(--line);min-height:440px;padding:40px;display:flex;flex-direction:column;justify-content:flex-end;color:inherit;overflow:hidden;background:linear-gradient(160deg,rgba(255,255,255,.03),transparent 60%);transition:border-color .5s var(--ease)}
 .plc:hover{border-color:var(--line2)}
-.plc .fan{position:absolute;top:44px;right:120px;left:auto;width:150px;height:210px;transform:none}
-.plc .fan img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 22px 28px rgba(0,0,0,.65));transition:transform .8s var(--ease)}
-.plc .fan img:nth-child(1){transform:translateX(-60%) rotate(-13deg) scale(.88)}
-.plc .fan img:nth-child(2){transform:translateX(60%) rotate(13deg) scale(.88)}
-.plc .fan img:nth-child(3){transform:translateY(-6%)}
-.plc:hover .fan img:nth-child(1){transform:translateX(-84%) rotate(-19deg) scale(.88)}
-.plc:hover .fan img:nth-child(2){transform:translateX(84%) rotate(19deg) scale(.88)}
-.plc:hover .fan img:nth-child(3){transform:translateY(-12%) scale(1.04)}
+.plc{min-height:480px}
+.plc .fan{--sp:74px;position:absolute;top:44px;right:50%;margin-right:-62px;left:auto;width:124px;height:174px;transform:none}
+.plc .fan img:nth-child(n){position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 18px 22px rgba(0,0,0,.7));transition:transform .8s var(--ease);transform:translateX(calc(var(--o)*var(--sp))) translateY(calc(var(--o)*var(--o)*3px)) rotate(calc(var(--o)*5deg))}
+.plc:hover .fan{--sp:80px}
+.plc:hover .fan img:nth-child(n){transform:translateX(calc(var(--o)*var(--sp))) translateY(calc(var(--o)*var(--o)*3px - 8px)) rotate(calc(var(--o)*6deg))}
 .plc .no{font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--ink3);letter-spacing:.14em}
 .plc h3{font-weight:200;font-size:clamp(40px,4vw,58px);letter-spacing:-.04em;line-height:.95;margin:12px 0 18px}
 .plc h3 b{font-weight:500;display:block}
@@ -522,7 +519,7 @@ a[data-nav="jordan23"],a[data-nav="mamba24"]{white-space:nowrap}
 .plset .g{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:34px 22px}
 .acard .ty{display:inline-block;margin-top:6px;font-size:8.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink3);border:1px solid var(--line);border-radius:99px;padding:2px 7px}
 .plempty{color:var(--ink3);padding:80px 0;text-align:center}
-@media(max-width:900px){.plhero{grid-template-columns:1fr;gap:10px;min-height:0;padding:20px 0 40px}.plhero .big{height:44vh;order:-1}.plsig{grid-template-columns:repeat(3,1fr);gap:18px}.plyr{grid-template-columns:1fr;gap:10px;padding:40px 0 10px}.plyr .yh{position:static;display:flex;align-items:baseline;gap:16px}.plyr .yh b{font-size:44px}.plyr .yh span{margin:0}.plgrid{grid-template-columns:1fr}.plc{min-height:380px;padding:28px}.plc .fan{right:40px;width:110px;height:154px}.plset .g{grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:24px 14px}.pltime{height:130px;gap:6px}}
+@media(max-width:900px){.plhero{grid-template-columns:1fr;gap:10px;min-height:0;padding:20px 0 40px}.plhero .big{height:44vh;order:-1}.plsig{grid-template-columns:repeat(3,1fr);gap:18px}.plyr{grid-template-columns:1fr;gap:10px;padding:40px 0 10px}.plyr .yh{position:static;display:flex;align-items:baseline;gap:16px}.plyr .yh b{font-size:44px}.plyr .yh span{margin:0}.plgrid{grid-template-columns:1fr}.plc{min-height:400px;padding:28px}.plc .fan{--sp:42px;right:50%;margin-right:-46px;width:92px;height:129px;top:40px}.plc:hover .fan{--sp:44px}.plset .g{grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:24px 14px}.pltime{height:130px;gap:6px}}
 /* ---------- set history ---------- */
 a[data-nav="history"]{white-space:nowrap}
 .hxpick{padding:120px 0 140px}
@@ -4341,9 +4338,9 @@ function bindHistEX(){
 
 /* ---------- players ---------- */
 const PL={
- mj:{name:"Michael Jordan",first:"Michael",last:"Jordan",num:"23",team:"Chicago Bulls",wall:["#jordan23","The Jordan 23"],build:"#jordan23/build",
+ mj:{name:"Michael Jordan",first:"Michael",last:"Jordan",num:"23",team:"Chicago Bulls",fan:["ex97-mj-ecf","sp97-mj-sr","ex97-mj-jb","mu97-mj-pmr-reg","th98-mj-nb-reg","ex96-mj-cut-reg"],wall:["#jordan23","The Jordan 23"],build:"#jordan23/build",
   blurb:"Three titles in the second three-peat, the comeback, the last shot. Jordan's cards here run from 1992-93 to his last Bulls season in 1998-99, the peak of the insert era, when every product wanted him on card #1."},
- kb:{name:"Kobe Bryant",first:"Kobe",last:"Bryant",num:"8",team:"Los Angeles Lakers",wall:["#mamba24","The Mamba 24"],build:"#mamba24/build",
+ kb:{name:"Kobe Bryant",first:"Kobe",last:"Bryant",num:"8",team:"Los Angeles Lakers",fan:["ex97-kb-ecn","sp99-kb-sr-reg","ex97-kb-jb","mu97-kb-pme-reg","mu98-kb-base-pmg","dm99-kb-sl-wt"],wall:["#mamba24","The Mamba 24"],build:"#mamba24/build",
   blurb:"From a 17-year-old draft pick to an NBA champion in four seasons. Kobe's cards run from his 1996-97 rookie inserts through the first Lakers title in 1999-00."}};
 const plCards=k=>ARCH.filter(c=>c.p===k);
 const plTop=k=>[...plCards(k)].filter(c=>c.type!=="Base").sort((a,b)=>b.rank-a.rank||a.k-b.k);
@@ -4352,7 +4349,7 @@ function viewPlayers(){
     <div class="eyebrow">Players</div><h2>Every card, <b>by player</b></h2>
     <p>Each player's full run on the site in one place: every base card, parallel and insert, season by season, with his rarest cards up front.</p>
     <div class="plgrid">${Object.entries(PL).map(([k,p],i)=>{const cs=plCards(k),t=plTop(k);const sets=new Set(cs.map(c=>c.sid||c.set)).size;
-      return `<a class="plc rv" style="transition-delay:${i*120}ms" href="#player-${k}"><div class="fan">${[t[2],t[1],t[0]].filter(Boolean).map(c=>`<img src="${c.f}" alt="" loading="lazy">`).join("")}</div>
+      return `<a class="plc rv" style="transition-delay:${i*120}ms" href="#player-${k}"><div class="fan">${p.fan.map((n,j)=>`<img src="${cardSrc(n+"-f")}" alt="" loading="lazy" style="--o:${j-2.5};z-index:${j<3?j:5-j}">`).join("")}</div>
       <div class="no">#${p.num} · ${esc(p.team)}</div><h3>${p.first} <b>${p.last}</b></h3>
       <div class="mini"><div><b>${cs.length}</b>Cards</div><div><b>${sets}</b>Sets</div><div><b>${cs.filter(c=>c.ser).length}</b>Numbered</div></div></a>`}).join("")}</div>
   </section></div>${footer()}</div>`;
